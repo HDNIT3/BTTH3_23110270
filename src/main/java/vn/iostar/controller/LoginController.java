@@ -2,8 +2,6 @@ package vn.iostar.controller;
 
 import java.io.IOException;
 
-import org.eclipse.tags.shaded.org.apache.bcel.classfile.Constant;
-
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
@@ -11,9 +9,10 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import vn.iostar.Service.UserService;
 import vn.iostar.Service.Impl.UserServiceImpl;
 import vn.iostar.model.User;
-import vn.iostar.Service.*;
+
 
 @SuppressWarnings("serial")
 @WebServlet("/login")
