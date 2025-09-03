@@ -11,4 +11,5 @@ public interface ICategoryService {
 	void update(CategoryModel category);
 	void delete(int id);
 	List<CategoryModel> findByName(String keyword);
+	List<CategoryModel> findByUserId(int userid);
 }

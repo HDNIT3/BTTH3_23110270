@@ -9,6 +9,7 @@ public class CategoryModel implements Serializable{
 	private String categoryname;
 	private String images;
 	private int status;
+	private int userid;
 	public CategoryModel() {
 		super();
 	}
@@ -40,6 +41,12 @@ public class CategoryModel implements Serializable{
 	public String toString() {
 		return "CategoryModel [categoryid=" + categoryid + ", categoryname=" + categoryname + ", images=" + images
 				+ ", status=" + status + "]";
+	}
+	public int getUserid() {
+		return userid;
+	}
+	public void setUserid(int userid) {
+		this.userid = userid;
 	}
 	
 }

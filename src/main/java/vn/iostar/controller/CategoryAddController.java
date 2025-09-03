@@ -9,10 +9,12 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 import vn.iostar.Service.ICategoryService;
 import vn.iostar.Service.Impl.CategoruServiceImpl;
 import vn.iostar.model.CategoryModel;
+import vn.iostar.model.User;
 
 @WebServlet(urlPatterns = { "/admin/category/add" })
 @MultipartConfig(               
@@ -31,6 +33,7 @@ public class CategoryAddController extends HttpServlet {
 	
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		
 		CategoryModel category = new CategoryModel();
 		category.setCategoryname(req.getParameter("name"));
 		category.setStatus(Integer.parseInt(req.getParameter("status")));
@@ -48,6 +51,12 @@ public class CategoryAddController extends HttpServlet {
 
        
         category.setImages(fileName);
+        HttpSession session = req.getSession();
+		if (session != null && session.getAttribute("account") != null) {
+			User u = (User) session.getAttribute("account");
+			category.setUserid(u.getId());
+		}
+        
 	
 		cateService.insert(category);
 		

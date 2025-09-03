@@ -1,5 +1,8 @@
 package vn.iostar.dao;
 
+import java.util.List;
+
+import vn.iostar.model.CategoryModel;
 import vn.iostar.model.User;
 
 public interface UserDao {
@@ -9,4 +12,5 @@ public interface UserDao {
 	boolean checkExistEmail(String email);
 	boolean checkExistUsername(String username);
 	boolean checkExistPhone(String phone);
+	
 }

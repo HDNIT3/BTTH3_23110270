@@ -48,4 +48,10 @@ public class CategoruServiceImpl implements ICategoryService{
 		return cateDao.findByName(keyword);
 	}
 
+	@Override
+	public List<CategoryModel> findByUserId(int userid) {
+		return cateDao.findByUserId(userid);
+	}
+
+
 }

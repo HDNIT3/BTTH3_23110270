@@ -26,8 +26,8 @@ public class WaitingController extends HttpServlet {
 		HttpSession session = req.getSession();
 		if (session != null && session.getAttribute("account") != null) {
 			User u = (User) session.getAttribute("account");
-			req.setAttribute("username", u.getUserName() + "da thanh cong");
-	        List<CategoryModel> listcate = cateService.findALL();
+			req.setAttribute("username", u.getUserName());
+	        List<CategoryModel> listcate = cateService.findByUserId(u.getId());
 	        req.setAttribute("listcate", listcate);
 	        if (u.getRoleid() != 0) {
 	            req.getRequestDispatcher("/views/home.jsp").forward(req, resp);

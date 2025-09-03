@@ -13,7 +13,6 @@ public class UserDaoImpl implements UserDao {
 	public PreparedStatement ps = null;
 	public ResultSet rs = null;
 
-	// Viết hàm xử lý DAO tại đây
 	@Override
 	public User get(String username) {
 		String sql = "SELECT * FROM [User] WHERE username = ? ";

@@ -11,6 +11,7 @@
 	<h1>Chào mừng đến trang chủ</h1>
 	<%
     	String username = (String) request.getAttribute("username");
+
         if (username == null || username.trim().isEmpty()) {
             response.sendRedirect(request.getContextPath() + "/login");
             return;
